@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicola | AI Integration &amp; Python Automation Developer</title>
+  <meta name="description" content="Portfolio of Nicola (n-dev23) — Python, C/C++, Java developer specializing in AI integration, local LLM pipelines, web scraping, and workflow automation." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 780px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 34px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101c;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #374151;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #d1d5db;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Stack Grid */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .stack-box h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .stack-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(145deg, var(--surface), #0e1525);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 44px 32px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .email-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+
+    .email-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">n-dev23<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/n-dev23" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Available for Freelance Automation &amp; AI Projects
+        </div>
+        <h1>Building reliable <span>AI pipelines</span> and workflow automation.</h1>
+        <p>
+          Hi, I'm Nicola. I develop custom Python tools, local and cloud LLM integrations, web scrapers, and backend systems that eliminate manual work. Fluent in English (C2) with clear, direct communication.
+        </p>
+        <div class="cta-group">
+          <a href="#contact" class="btn btn-primary">Contact Me</a>
+          <a href="https://github.com/n-dev23" target="_blank" rel="noopener" class="btn btn-secondary">Explore GitHub Profile &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Projects</h2>
+          <p>Production-ready tools built to solve real data extraction, privacy, and monitoring challenges.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Data Extraction &amp; AI</div>
+              <h3>AI Invoice &amp; Receipt Extractor</h3>
+              <p>
+                Parses unstructured PDF invoices offline using a local LLM (Qwen 2.5 14B) with strict Pydantic schema validation, exporting clean, auto-formatted Excel accounting reports.
+              </p>
+              <div class="tech-pills">
+                <span class="pill">Python</span>
+                <span class="pill">Ollama</span>
+                <span class="pill">Pydantic</span>
+                <span class="pill">PyMuPDF</span>
+                <span class="pill">OpenPyXL</span>
+              </div>
+            </div>
+            <a href="https://github.com/n-dev23/ai-invoice-extractor" target="_blank" rel="noopener" class="card-link">
+              View Source on GitHub &rarr;
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Private Enterprise AI</div>
+              <h3>Private Local RAG Assistant</h3>
+              <p>
+                100% offline Retrieval-Augmented Generation web app. Upload confidential PDFs, index them into a local vector database, and query documents with page-level citations.
+              </p>
+              <div class="tech-pills">
+                <span class="pill">Python</span>
+                <span class="pill">Streamlit</span>
+                <span class="pill">ChromaDB</span>
+                <span class="pill">Ollama</span>
+                <span class="pill">RAG</span>
+              </div>
+            </div>
+            <a href="https://github.com/n-dev23/local-rag-assistant" target="_blank" rel="noopener" class="card-link">
+              View Source on GitHub &rarr;
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Web Scraping &amp; Alerts</div>
+              <h3>Competitor Price Tracker Bot</h3>
+              <p>
+                Headless browser scraper that monitors product prices, stores historical series in SQLite, plots trend charts, and triggers instant Discord webhook alerts on price drops.
+              </p>
+              <div class="tech-pills">
+                <span class="pill">Python</span>
+                <span class="pill">Playwright</span>
+                <span class="pill">SQLite</span>
+                <span class="pill">Matplotlib</span>
+                <span class="pill">Webhooks</span>
+              </div>
+            </div>
+            <a href="https://github.com/n-dev23/competitor-price-tracker" target="_blank" rel="noopener" class="card-link">
+              View Source on GitHub &rarr;
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2>Technical Capabilities</h2>
+          <p>Core technologies and engineering areas I work with.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-box">
+            <h4>Languages</h4>
+            <p>Python, C, C++, Java, HTML/CSS, SQL</p>
+          </div>
+          <div class="stack-box">
+            <h4>AI &amp; LLM Engineering</h4>
+            <p>OpenAI &amp; Anthropic APIs, Local LLMs (Ollama), RAG Pipelines, Structured JSON Outputs</p>
+          </div>
+          <div class="stack-box">
+            <h4>Automation &amp; Scraping</h4>
+            <p>Playwright, PDF/Excel Parsing, ETL Scripts, Discord &amp; Telegram Bots</p>
+          </div>
+          <div class="stack-box">
+            <h4>Communication</h4>
+            <p>C2 Proficient English &amp; Native Italian — clear specs, clean documentation, fast turnaround</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Have a task to automate?</h2>
+          <p>
+            Send over a brief description of your workflow, data format, or tool requirements and I will get back to you with a clear implementation plan.
+          </p>
+          <div class="email-bar">
+            <span class="email-text" id="email-address">nicola.aidev@gmail.com</span>
+            <button type="button" class="btn btn-secondary" id="copy-btn" onclick="copyEmail()">Copy Email</button>
+            <a href="mailto:nicola.aidev@gmail.com?subject=Freelance%20Project%20Inquiry" class="btn btn-primary">Send Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Nicola (n-dev23) &bull; Built with clean HTML &amp; CSS
+    </div>
+  </footer>
+
+  <script>
+    function copyEmail() {
+      const email = document.getElementById("email-address").innerText;
+      const btn = document.getElementById("copy-btn");
+      navigator.clipboard.writeText(email).then(() => {
+        btn.innerText = "Copied!";
+        setTimeout(() => {
+          btn.innerText = "Copy Email";
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
